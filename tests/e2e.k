@@ -13,5 +13,6 @@ fn main() {
     assert(json_merge::merge_diagnostic(json_merge::merge_patch("{}", "{\"x\":[]}", 1, out, p, off, side)) == "depth limit" && p[..] == "/x" && side && off == 5);
     assert(json_merge::merge_patch("[", "null", 4, out, p, off, side) == 1 && !side && out[..] == "keep");
     check("{\"中\":{\"a\":1,\"b\":2},\"x\":0}", "{\"\\u4e2d\":{\"a\":null,\"z\":[null]}}", "{\"x\":0,\"中\":{\"b\":2,\"z\":[null]}}");
+    check("{\"a\":\"😀\"}", "{\"b\":\"ok\"}", "{\"a\":\"😀\",\"b\":\"ok\"}");
     print("E2E OK");
 }

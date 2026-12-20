@@ -1,6 +1,6 @@
 package {
     name = "json_merge"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0227 K 合并补丁 (数据格式与安全 / 结构化数据)"
