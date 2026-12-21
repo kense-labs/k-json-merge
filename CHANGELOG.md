@@ -2,6 +2,11 @@
 
 All notable changes to `k-json-merge` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `merge_patch_str`, `merge_many`, `is_valid_patch`, and `is_noop_patch`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
