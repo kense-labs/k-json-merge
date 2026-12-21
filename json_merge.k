@@ -2,7 +2,7 @@ namespace json_merge;
 import std;
 import .internal.tree;
 import json;
-fn merge_diagnostic(rc: i64) -> const u8[:] { return tree::message(rc); }
+inline fn merge_diagnostic(rc: i64) -> const u8[:] { return tree::message(rc); }
 recursive fn apply(a: const u8[:], an: const tree::Node[:], ak: u8[:], x: i64, b: const u8[:], bn: const tree::Node[:], bk: u8[:], y: i64, out: u8[>..]&) {
     let patch = bn[y];
     if patch.kind != 123 { out.append(b[patch.start..patch.stop]); return; }
