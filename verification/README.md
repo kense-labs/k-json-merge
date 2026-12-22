@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `9428cc0538a1ac2a4894642ea844172c7090ebf7`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `ea8fad26a9f35009428ddb5cb2cd86fa0d67606d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为按 https://www.rfc-editor.org/rfc/rfc7396 递归合并对象，删除补丁中取值为 null 的字段，其他根值整体替换。保留未修改的值文本。两份输入各限 0–128 层，拒绝重复键，失败保留输出并指明输入侧、路径与偏移。不处理流式补丁或数组逐项编辑。
-- [独立判据及枚举](model.k) 生成 144 个观察值，期望为真的有 88 个，为假的有 56 个。
+- [独立判据及枚举](model.k) 生成 145 个观察值，期望为真的有 89 个，为假的有 56 个。
 - 输入边界为六类原值与六类补丁值交叉四个深度预算，核对保留字段、替换、删除、错误侧和路径。另测 Unicode 等价键、嵌套删除、空对象生成、根替换和失败后重放。模型未穷举嵌套对象。
-- 契约文件 SHA-256 为 `efce911c32315d78e80c223fef4197fdd6b6f65fc67015d582770850ebc720d8`。
+- 契约文件 SHA-256 为 `e6da42f699bc3729b9ecfa2bce0a4ddb57cef6c73c730a90e0739a7b4cfe4df4`。
 
 ## 结果
 
 ```text
-states: 287 generated, 144 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=143 Evaluate=143
-VERDICT: PASS
 states: 289 generated, 145 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=144 Evaluate=144
+VERDICT: PASS
+states: 291 generated, 146 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=145 Evaluate=145
 VERDICT: PASS
 ```
 
